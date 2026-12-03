@@ -14,14 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 
 <!-- Tailwind Configuration -->
-<script>
-tailwind.config = {
-  theme: { extend: {
-    colors: { bg: "#070b18", card: "#0f1630", line: "#1e2a52", mut: "#8f9bc4", c: "#22d3ee", c2: "#6366f1" },
-    fontFamily: { sans: ["Inter", "system-ui", "sans-serif"], head: ["Space Grotesk", "sans-serif"] }
-  } }
-};
-</script>
+<script src="js/tailwind-config.js"></script>
 
 <!-- Custom Tailwind CSS -->
 <style type="text/tailwindcss">
@@ -107,10 +100,10 @@ small { @apply text-mut; }
   <p class="lead">Klik kartu untuk mencoba langsung demonya.</p>
   <div id="filters" class="flex flex-wrap gap-2 mb-6"></div>
   <div id="grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"><p class="text-mut">Memuat…</p></div>
-  <div id="more" class="hidden text-center mt-8"><a class="btn" href="projects.html">Lihat Selengkapnya (<span>0</span> karya) →</a></div>
+  <div id="more" class="hidden text-center mt-8"><a class="btn" href="project.html">Lihat Selengkapnya (<span>0</span> karya) →</a></div>
 </section>
 
-<!-- ========== TIM (diisi otomatis oleh js/team.js) ========== -->
+<!-- ========== TIM (diisi otomatis oleh js/tim.js) ========== -->
 <section id="tim" class="max-w-5xl mx-auto px-5 py-16"></section>
 
 <!-- ========== TOMBOL ADMIN ========== -->
@@ -147,88 +140,8 @@ small { @apply text-mut; }
 <script src="js/config.js"></script>
 <script src="js/db.js"></script>
 <script src="js/app.js"></script>
-<!-- Bagian Tim (inline, tidak butuh file team.js) -->
-<script>
-// Bagian Tim: 1 baris meluncur otomatis; kursor di atas kartu -> kartu membesar & slide berhenti.
-(() => {
-  const TEAM = [
-    { name: "Vincent", nick: "Kicentt", role: "Business Process & Enterprise Analyst", photo: "asset/cent.JPG" },
-    { name: "Awan", nick: "Awoga", role: "UI/UX & Product Experience Designer", photo: "asset/wan.jpeg" },
-    { name: "Putra", nick: "Sensei", role: "Full-Stack Product Architect & Tech Lead", photo: "asset/put.jpeg" },
-    { name: "Vereus", nick: "Ko Ver", role: "Venture & Industrial Strategy Lead", photo: "asset/ver.jpeg" },
-    { name: "Fikri", nick: "Vi", role: "Product Manager & Growth Lead", photo: "asset/vi.jpeg" },
-  ];
-  const sec = document.getElementById("tim");
-  if (!sec) return;
-
-  document.head.insertAdjacentHTML("beforeend", `<style>
-  .tm-wrap{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-  .tm-track{display:flex;width:max-content;animation:tm 40s linear infinite}
-  .tm-wrap:hover .tm-track{animation-play-state:paused}
-  @keyframes tm{to{transform:translateX(-50%)}}
-  .tm-card{position:relative;z-index:1;transition:transform .3s ease,border-color .3s,box-shadow .3s}
-  .tm-card:hover{z-index:2;border-color:#22d3ee;transform:scale(1.14);box-shadow:0 14px 40px #22d3ee40}
-  @media (prefers-reduced-motion:reduce){.tm-track{animation:none}.tm-wrap{overflow-x:auto}}
-  </style>`);
-
-  const avatar = p => `<div class="relative w-20 h-20 text-2xl mb-3 rounded-full bg-gradient-to-br from-c to-c2 flex items-center justify-center font-head font-bold text-slate-900 overflow-hidden mx-auto">${p.name[0]}<img src="${p.photo}" alt="${p.name}" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()"></div>`;
-  const cards = [...TEAM, ...TEAM].map(p => `
-    <div class="tm-card box w-56 mr-4 shrink-0 text-center">
-      ${avatar(p)}
-      <h3 class="font-bold">${p.name} / ${p.nick}</h3>
-      <p class="text-mut text-sm mt-1">${p.role}</p>
-    </div>`).join("");
-
-  sec.innerHTML = `
-    <div class="text-center"><span class="eyebrow">TIM</span><h2 class="h2">Squad di balik FAVV</h2></div>
-    <div class="tm-wrap mt-6 py-10"><div class="tm-track">${cards}</div></div>`;
-})();
-</script>
-<!-- Login admin (inline, tidak butuh file auth.js) -->
-<script>
-// Login admin dari halaman utama: tombol bulat kanan bawah + modal
-(() => {
-  const $ = id => document.getElementById(id);
-  const fab = $("fab"), label = $("fabLabel"), icon = $("fabIcon"), modal = $("authModal"), msg = $("authMsg"), out = $("fabOut");
-  let isAdmin = false, adminErr = "";
-  const say = (t, ok) => { msg.textContent = t; msg.className = "text-sm mt-3 " + (ok ? "text-green-400" : "text-red-400"); };
-  const open = () => { modal.classList.remove("hidden"); modal.classList.add("flex"); $("aEmail").focus(); };
-  const close = () => { modal.classList.add("hidden"); modal.classList.remove("flex"); msg.textContent = ""; };
-
-  async function refresh() {
-    isAdmin = false;
-    if (sb) {
-      const { data: { session } } = await sb.auth.getSession();
-      if (session) {
-        const { data, error } = await sb.from("admins").select("user_id").eq("user_id", session.user.id).maybeSingle();
-        adminErr = error ? error.message : ""; if (error) console.error(error);
-        isAdmin = !!data;
-        if (!data) await sb.auth.signOut();
-      }
-    }
-    label.textContent = isAdmin ? "Kelola Karya" : "Admin Login";
-    icon.textContent = isAdmin ? "⚙" : "🔒";
-    out.classList.toggle("hidden", !isAdmin);
-  }
-
-  fab.onclick = () => isAdmin ? (location.href = "admin.html") : open();
-  out.onclick = async () => { await sb.auth.signOut(); refresh(); };
-  $("authClose").onclick = close;
-  modal.onclick = e => { if (e.target === modal) close(); };
-  document.addEventListener("keydown", e => e.key === "Escape" && close());
-
-  $("authForm").onsubmit = async e => {
-    e.preventDefault();
-    if (!sb) return say("Supabase belum dikonfigurasi (js/config.js).", false);
-    const { error } = await sb.auth.signInWithPassword({ email: $("aEmail").value, password: $("aPass").value });
-    if (error) return say("Login gagal: " + error.message, false);
-    await refresh();
-    if (!isAdmin) return say(adminErr ? "Gagal cek admin: " + adminErr : "Login benar, tapi email ini belum ada di tabel admins (lihat bagian bawah supabase.sql).", false);
-    say("Berhasil masuk!", true); setTimeout(close, 700); e.target.reset();
-  };
-  refresh();
-})();
-</script>
+<script src="js/tim.js"></script>
+<script src="js/auth.js"></script>
 
 </body>
 </html>
