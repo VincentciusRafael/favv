@@ -17,43 +17,391 @@
 <script src="js/tailwind-config.js"></script>
 
 <!-- Custom Tailwind CSS -->
-<style type="text/tailwindcss">
-body { @apply bg-bg text-ink font-sans antialiased;
+<style>
+body {
+  background-color: #F4F0E2;
+  color: #1F2937;
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+
   background-image:
     radial-gradient(520px 420px at 8% -4%, #F4BAA399, transparent 70%),
     radial-gradient(640px 520px at 100% 6%, #A6C8E2aa, transparent 70%),
     radial-gradient(560px 460px at 50% 112%, #F4BAA355, transparent 70%);
-  background-attachment: fixed; background-repeat: no-repeat; }
-h1, h2, h3, .logo { @apply font-head leading-tight; }
-.btn { @apply inline-block bg-c text-white font-semibold px-5 py-3 rounded-xl cursor-pointer shadow-soft hover:bg-deep hover:-translate-y-0.5 hover:shadow-pop transition; }
-.btn.small { @apply px-3.5 py-2 text-sm; }
-.btn.ghost { @apply bg-white/60 text-deep border border-sky shadow-none hover:bg-white hover:border-c; }
-.chip { @apply bg-white/70 border border-line rounded-full px-4 py-1.5 text-sm whitespace-nowrap cursor-pointer hover:border-c hover:text-deep hover:bg-white transition; }
-.chip.on { @apply bg-c border-c text-white hover:text-white hover:bg-c; }
-.box { @apply bg-card border border-line rounded-3xl p-6 shadow-soft; }
-.eyebrow { @apply inline-block text-deep bg-sky/40 rounded-full px-3 py-1 text-[11px] font-semibold tracking-[.2em]; }
-.lead { @apply text-mut max-w-xl mb-8; }
-.h2 { @apply font-head text-3xl md:text-4xl font-bold mt-3 mb-3 text-ink; }
-.card { @apply bg-card border border-line rounded-3xl overflow-hidden shadow-soft transition duration-300 hover:-translate-y-1.5 hover:border-sky hover:shadow-pop; }
-.thumb { @apply block relative aspect-[14/9] bg-gradient-to-br from-sky/50 to-c2/40; }
-.thumb img { @apply w-full h-full object-cover; }
-.tag { @apply absolute top-3 left-3 bg-card/95 text-deep text-xs font-medium px-2.5 py-0.5 rounded-full shadow-sm; }
-.body { @apply p-5; }
-.body h3 { @apply text-lg font-bold text-ink; }
-.body p { @apply text-mut text-sm mt-1.5 mb-4 min-h-[4rem]; }
-.inp { @apply w-full bg-white border border-line rounded-xl px-3 py-2.5 text-ink placeholder:text-mut/60 focus:outline-none focus:border-c focus:ring-4 focus:ring-sky/40; }
-small { @apply text-mut; }
-/* --- revisi desain --- */
-:focus-visible { outline: 2px solid #619DC6; outline-offset: 2px; }
-.eyebrow::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: .5rem; vertical-align: middle; border-radius: 9999px; background: #619DC6; }
-.thumb img { transition: transform .5s ease; }
-.card:hover .thumb img { transform: scale(1.06); }
-.thumb { overflow: hidden; }
-.tag { backdrop-filter: blur(6px); }
-.body .btn { transition: all .2s; }
-html { scroll-padding-top: 4.5rem; }
-@media (max-width: 767px) { body { background-attachment: scroll; } }
-@media (pointer: coarse) { .chip, .btn.small { @apply py-2.5; } }
+
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+h1,
+h2,
+h3,
+.logo {
+  font-family: 'Space Grotesk', sans-serif;
+  line-height: 1.1;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.btn {
+  display: inline-block;
+  background-color: #619DC6;
+  color: white;
+  font-weight: 600;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.75rem;
+  cursor: pointer;
+
+  box-shadow:
+    0 4px 12px rgba(31, 41, 55, 0.08);
+
+  transition:
+    background-color 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.btn:hover {
+  background-color: #2F6A97;
+  transform: translateY(-0.125rem);
+
+  box-shadow:
+    0 8px 20px rgba(31, 41, 55, 0.12);
+}
+
+.btn.small {
+  padding: 0.5rem 0.875rem;
+  font-size: 0.875rem;
+}
+
+.btn.ghost {
+  background-color: rgba(255, 255, 255, 0.6);
+  color: #2F6A97;
+  border: 1px solid #A6C8E2;
+  box-shadow: none;
+}
+
+.btn.ghost:hover {
+  background-color: white;
+  border-color: #619DC6;
+}
+
+/* =========================
+   CHIP
+========================= */
+
+.chip {
+  background-color: rgba(255, 255, 255, 0.7);
+  border: 1px solid #D9E0E5;
+  border-radius: 9999px;
+
+  padding: 0.375rem 1rem;
+
+  font-size: 0.875rem;
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s,
+    color 0.2s,
+    background-color 0.2s;
+}
+
+.chip:hover {
+  border-color: #619DC6;
+  color: #2F6A97;
+  background-color: white;
+}
+
+.chip.on {
+  background-color: #619DC6;
+  border-color: #619DC6;
+  color: white;
+}
+
+.chip.on:hover {
+  color: white;
+  background-color: #619DC6;
+}
+
+/* =========================
+   BOX
+========================= */
+
+.box {
+  background-color: #FFFFFF;
+  border: 1px solid #D9E0E5;
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+
+  box-shadow:
+    0 4px 12px rgba(31, 41, 55, 0.08);
+}
+
+/* =========================
+   EYEBROW
+========================= */
+
+.eyebrow {
+  display: inline-block;
+
+  color: #2F6A97;
+  background-color: rgba(166, 200, 226, 0.4);
+
+  border-radius: 9999px;
+
+  padding: 0.25rem 0.75rem;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  letter-spacing: 0.2em;
+}
+
+.eyebrow::before {
+  content: "";
+
+  display: inline-block;
+
+  width: 6px;
+  height: 6px;
+
+  margin-right: 0.5rem;
+
+  vertical-align: middle;
+
+  border-radius: 9999px;
+
+  background-color: #619DC6;
+}
+
+/* =========================
+   TEXT
+========================= */
+
+.lead {
+  color: #667085;
+  max-width: 36rem;
+  margin-bottom: 2rem;
+}
+
+.h2 {
+  font-family: 'Space Grotesk', sans-serif;
+
+  font-size: 1.875rem;
+  line-height: 1.1;
+
+  font-weight: 700;
+
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+
+  color: #1F2937;
+}
+
+small {
+  color: #667085;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.card {
+  background-color: #FFFFFF;
+
+  border: 1px solid #D9E0E5;
+
+  border-radius: 1.5rem;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 4px 12px rgba(31, 41, 55, 0.08);
+
+  transition:
+    transform 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-0.375rem);
+
+  border-color: #A6C8E2;
+
+  box-shadow:
+    0 8px 20px rgba(31, 41, 55, 0.12);
+}
+
+/* =========================
+   THUMB
+========================= */
+
+.thumb {
+  display: block;
+  position: relative;
+
+  aspect-ratio: 14 / 9;
+
+  background:
+    linear-gradient(
+      to bottom right,
+      rgba(166, 200, 226, 0.5),
+      rgba(244, 186, 170, 0.4)
+    );
+
+  overflow: hidden;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition: transform 0.5s ease;
+}
+
+.card:hover .thumb img {
+  transform: scale(1.06);
+}
+
+/* =========================
+   TAG
+========================= */
+
+.tag {
+  position: absolute;
+
+  top: 0.75rem;
+  left: 0.75rem;
+
+  background-color: rgba(255, 255, 255, 0.95);
+
+  color: #2F6A97;
+
+  font-size: 0.75rem;
+  font-weight: 500;
+
+  padding: 0.125rem 0.625rem;
+
+  border-radius: 9999px;
+
+  box-shadow:
+    0 1px 3px rgba(31, 41, 55, 0.1);
+
+  backdrop-filter: blur(6px);
+}
+
+/* =========================
+   CARD BODY
+========================= */
+
+.body {
+  padding: 1.25rem;
+}
+
+.body h3 {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+
+  font-weight: 700;
+
+  color: #1F2937;
+}
+
+.body p {
+  color: #667085;
+
+  font-size: 0.875rem;
+
+  margin-top: 0.375rem;
+  margin-bottom: 1rem;
+
+  min-height: 4rem;
+}
+
+.body .btn {
+  transition: all 0.2s;
+}
+
+/* =========================
+   INPUT
+========================= */
+
+.inp {
+  width: 100%;
+
+  background-color: white;
+
+  border: 1px solid #D9E0E5;
+
+  border-radius: 0.75rem;
+
+  padding: 0.625rem 0.75rem;
+
+  color: #1F2937;
+
+  outline: none;
+
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.inp::placeholder {
+  color: rgba(102, 112, 133, 0.6);
+}
+
+.inp:focus {
+  border-color: #619DC6;
+
+  box-shadow:
+    0 0 0 4px rgba(166, 200, 226, 0.4);
+}
+
+/* =========================
+   FOCUS
+========================= */
+
+:focus-visible {
+  outline: 2px solid #619DC6;
+  outline-offset: 2px;
+}
+
+/* =========================
+   SCROLL
+========================= */
+
+html {
+  scroll-padding-top: 4.5rem;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 767px) {
+  body {
+    background-attachment: scroll;
+  }
+}
+
+/* =========================
+   TOUCH DEVICE
+========================= */
+
+@media (pointer: coarse) {
+  .chip,
+  .btn.small {
+    padding-top: 0.625rem;
+    padding-bottom: 0.625rem;
+  }
+}
 </style>
 </head>
 
