@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070b18">
 <title>Semua Karya — FAVV</title>
 
 <!-- Tailwind CSS -->
@@ -24,7 +25,7 @@ h1, h2, h3, .logo { @apply font-head leading-tight; }
 .btn { @apply inline-block bg-c text-slate-900 font-semibold px-5 py-3 rounded-xl cursor-pointer hover:brightness-110 transition; }
 .btn.small { @apply px-3.5 py-2 text-sm; }
 .btn.ghost { @apply bg-transparent text-slate-100 border border-line hover:border-c; }
-.chip { @apply bg-card border border-line rounded-full px-4 py-1.5 text-sm cursor-pointer hover:border-c hover:text-c; }
+.chip { @apply bg-card border border-line rounded-full px-4 py-1.5 text-sm whitespace-nowrap cursor-pointer hover:border-c hover:text-c; }
 .chip.on { @apply border-c text-c; }
 .box { @apply bg-card border border-line rounded-2xl p-6; }
 .eyebrow { @apply text-c text-xs font-semibold tracking-[.2em]; }
@@ -39,6 +40,9 @@ h1, h2, h3, .logo { @apply font-head leading-tight; }
 .body p { @apply text-mut text-sm mt-1.5 mb-4 min-h-[4rem]; }
 .inp { @apply w-full bg-[#0a1020] border border-line rounded-xl px-3 py-2.5 focus:outline-none focus:border-c; }
 small { @apply text-mut; }
+html { scroll-padding-top: 4.5rem; }
+@media (max-width: 767px) { body { background-attachment: scroll; background-size: 40px 40px; } }
+@media (pointer: coarse) { .chip, .btn.small { @apply py-2.5; } }
 </style>
 </head>
 
@@ -46,20 +50,20 @@ small { @apply text-mut; }
 
 <!-- ========== NAVBAR ========== -->
 <nav class="sticky top-0 z-10 backdrop-blur bg-bg/80 border-b border-line">
-  <div class="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between">
+  <div class="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between gap-3">
     <a class="logo text-xl font-bold tracking-wider" href="index.html">FA<b class="text-c">VV</b></a>
-    <a class="hover:text-c text-sm text-mut" href="index.html#karya">← Kembali ke Beranda</a>
+    <a class="hover:text-c text-sm text-mut whitespace-nowrap" href="index.html#karya"><span class="hidden sm:inline">← Kembali ke Beranda</span><span class="sm:hidden">← Beranda</span></a>
     <a class="btn small" data-wa href="#">Hubungi Kami</a>
   </div>
 </nav>
 
 <!-- ========== DAFTAR KARYA ========== -->
-<main class="max-w-5xl mx-auto px-5 py-14">
+<main class="max-w-5xl mx-auto px-5 py-10 md:py-14">
   <span class="eyebrow">PORTOFOLIO</span>
-  <h1 class="h2 !text-4xl md:!text-5xl">Semua karya FAVV</h1>
+  <h1 class="h2 !text-3xl sm:!text-4xl md:!text-5xl">Semua karya FAVV</h1>
   <p class="lead">Daftar lengkap produk yang sudah online. Klik kartu untuk mencoba langsung demonya.</p>
   <input id="q" type="search" class="inp max-w-md mb-4" placeholder="Cari karya…">
-  <div id="filters" class="flex flex-wrap gap-2 mb-3"></div>
+  <div id="filters" class="flex gap-2 mb-3 -mx-5 px-5 pb-2 overflow-x-auto sm:flex-wrap sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible [scrollbar-width:none]"></div>
   <p id="info" class="text-mut text-sm mb-6"></p>
   <div id="grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"><p class="text-mut">Memuat…</p></div>
 </main>

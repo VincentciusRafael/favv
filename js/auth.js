@@ -18,7 +18,7 @@
   }
 
   fab.onclick = () => isAdmin ? (location.href = "admin.html") : open();
-  out.onclick = async () => { await sb.auth.signOut(); refresh(); };
+  out.onclick = async () => { await signOutAll(); refresh(); };
   $("authClose").onclick = close;
   modal.onclick = e => { if (e.target === modal) close(); };
   document.addEventListener("keydown", e => e.key === "Escape" && close());

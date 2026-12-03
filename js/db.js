@@ -24,10 +24,18 @@ async function getAdminStatus() {
   return { session: true, admin: !!data, error: error ? error.message : "" };
 }
 
+// Logout yang pasti selesai: kalau permintaan ke server gagal atau lambat (mis. sinyal HP jelek),
+// sesi di browser tetap dihapus supaya tidak "nyangkut" sebagai admin.
+async function signOutAll() {
+  try { await Promise.race([sb.auth.signOut(), new Promise(r => setTimeout(r, 2000))]); }
+  catch (e) { console.error(e); }
+  Object.keys(localStorage).filter(k => /^sb-.+-auth-token/.test(k)).forEach(k => localStorage.removeItem(k));
+}
+
 function card(p) {
   return `<article class="card">
     <a class="thumb" href="${esc(p.url)}" target="_blank" rel="noopener">
-      <img loading="lazy" src="${esc(p.thumbnail_url || shot(p.url))}" alt="Preview ${esc(p.title)}" onerror="this.style.display='none'">
+      <img loading="lazy" decoding="async" src="${esc(p.thumbnail_url || shot(p.url))}" alt="Preview ${esc(p.title)}" onerror="this.style.display='none'">
       <span class="tag">${esc(p.category || "Web App")}</span>
     </a>
     <div class="body"><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p>

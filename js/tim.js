@@ -13,10 +13,10 @@
   document.head.insertAdjacentHTML("beforeend", `<style>
   .tm-wrap{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
   .tm-track{display:flex;width:max-content;animation:tm 40s linear infinite}
-  .tm-wrap:hover .tm-track{animation-play-state:paused}
+  @media (hover:hover){.tm-wrap:hover .tm-track{animation-play-state:paused}}
   @keyframes tm{to{transform:translateX(-50%)}}
   .tm-card{position:relative;z-index:1;transition:transform .3s ease,border-color .3s,box-shadow .3s}
-  .tm-card:hover{z-index:2;border-color:#22d3ee;transform:scale(1.14);box-shadow:0 14px 40px #22d3ee40}
+  @media (hover:hover){.tm-card:hover{z-index:2;border-color:#22d3ee;transform:scale(1.14);box-shadow:0 14px 40px #22d3ee40}}
   @media (prefers-reduced-motion:reduce){.tm-track{animation:none}.tm-wrap{overflow-x:auto}}
   </style>`);
 

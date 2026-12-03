@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070b18">
 <title>FAVV — Student Product & Business Venture Studio</title>
 <meta name="description" content="FAVV: konsultan IT dan studio produk digital. Build it, show it, sell it.">
 
@@ -25,7 +26,7 @@ h1, h2, h3, .logo { @apply font-head leading-tight; }
 .btn { @apply inline-block bg-c text-slate-900 font-semibold px-5 py-3 rounded-xl cursor-pointer hover:brightness-110 transition; }
 .btn.small { @apply px-3.5 py-2 text-sm; }
 .btn.ghost { @apply bg-transparent text-slate-100 border border-line hover:border-c; }
-.chip { @apply bg-card border border-line rounded-full px-4 py-1.5 text-sm cursor-pointer hover:border-c hover:text-c; }
+.chip { @apply bg-card border border-line rounded-full px-4 py-1.5 text-sm whitespace-nowrap cursor-pointer hover:border-c hover:text-c; }
 .chip.on { @apply border-c text-c; }
 .box { @apply bg-card border border-line rounded-2xl p-6; }
 .eyebrow { @apply text-c text-xs font-semibold tracking-[.2em]; }
@@ -40,14 +41,17 @@ h1, h2, h3, .logo { @apply font-head leading-tight; }
 .body p { @apply text-mut text-sm mt-1.5 mb-4 min-h-[4rem]; }
 .inp { @apply w-full bg-[#0a1020] border border-line rounded-xl px-3 py-2.5 focus:outline-none focus:border-c; }
 small { @apply text-mut; }
+html { scroll-padding-top: 4.5rem; }
+@media (max-width: 767px) { body { background-attachment: scroll; background-size: 40px 40px; } }
+@media (pointer: coarse) { .chip, .btn.small { @apply py-2.5; } }
 </style>
 </head>
 
 <body>
 
 <!-- ========== NAVBAR ========== -->
-<nav class="sticky top-0 z-10 backdrop-blur bg-bg/80 border-b border-line">
-  <div class="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between">
+<nav class="sticky top-0 z-20 backdrop-blur bg-bg/80 border-b border-line">
+  <div class="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between gap-3">
     <a class="logo text-xl font-bold tracking-wider" href="#home">FA<b class="text-c">VV</b></a>
     <div class="hidden md:flex gap-6 text-sm text-mut">
       <a class="hover:text-c" href="#home">Home</a>
@@ -55,28 +59,38 @@ small { @apply text-mut; }
       <a class="hover:text-c" href="#karya">Karya</a>
       <a class="hover:text-c" href="#tim">Tim</a>
     </div>
-    <a class="btn small" data-wa href="#">Hubungi Kami</a>
+    <div class="flex items-center gap-2">
+      <a class="btn small" data-wa href="#">Hubungi Kami</a>
+      <button id="menuBtn" class="chip md:hidden !px-3.5" aria-label="Buka menu" aria-expanded="false" aria-controls="menu">☰</button>
+    </div>
+  </div>
+  <!-- Menu untuk layar kecil -->
+  <div id="menu" class="hidden md:hidden border-t border-line bg-bg/95 px-5 py-2 grid text-mut">
+    <a class="py-3 hover:text-c" href="#home">Home</a>
+    <a class="py-3 hover:text-c border-t border-line" href="#tentangkami">Tentang Kami</a>
+    <a class="py-3 hover:text-c border-t border-line" href="#karya">Karya</a>
+    <a class="py-3 hover:text-c border-t border-line" href="#tim">Tim</a>
   </div>
 </nav>
 
 <!-- ========== HERO ========== -->
-<header id="home" class="max-w-5xl mx-auto px-5 pt-24 pb-16">
+<header id="home" class="max-w-5xl mx-auto px-5 pt-14 sm:pt-24 pb-12 sm:pb-16">
   <span class="eyebrow">BUILD IT · SHOW IT · SELL IT</span>
-  <h1 class="text-5xl md:text-7xl font-bold mt-4 mb-5 max-w-3xl">Produk digital <span class="text-c">anti-boncos.</span></h1>
-  <p class="text-mut text-lg max-w-xl">FAVV adalah studio produk &amp; konsultan IT dari mahasiswa Universitas Dinamika. Ide jalan, portofolio cuan: kami bantu bisnis membangun, menguji, dan menjual solusi digital.</p>
-  <div class="flex flex-wrap gap-3 mt-8">
-    <a class="btn" href="#karya">Lihat Karya Kami</a>
-    <a class="btn ghost" data-wa href="#">Konsultasi via WhatsApp</a>
+  <h1 class="text-4xl sm:text-5xl md:text-7xl font-bold mt-4 mb-5 max-w-3xl">Produk digital <span class="text-c">anti-boncos.</span></h1>
+  <p class="text-mut text-base sm:text-lg max-w-xl">FAVV adalah studio produk &amp; konsultan IT dari mahasiswa Universitas Dinamika. Ide jalan, portofolio cuan: kami bantu bisnis membangun, menguji, dan menjual solusi digital.</p>
+  <div class="flex flex-col sm:flex-row gap-3 mt-8">
+    <a class="btn text-center" href="#karya">Lihat Karya Kami</a>
+    <a class="btn ghost text-center" data-wa href="#">Konsultasi via WhatsApp</a>
   </div>
-  <div class="flex gap-10 mt-12">
-    <div><b id="count" class="font-head text-3xl text-c block">23</b><small>Produk online</small></div>
-    <div><b class="font-head text-3xl text-c block">5</b><small>Anggota tim</small></div>
-    <div><b class="font-head text-3xl text-c block">24/7</b><small>Demo bisa dicoba</small></div>
+  <div class="grid grid-cols-3 gap-4 sm:flex sm:gap-10 mt-10 sm:mt-12">
+    <div><b id="count" class="font-head text-2xl sm:text-3xl text-c block">23</b><small>Produk online</small></div>
+    <div><b class="font-head text-2xl sm:text-3xl text-c block">5</b><small>Anggota tim</small></div>
+    <div><b class="font-head text-2xl sm:text-3xl text-c block">24/7</b><small>Demo bisa dicoba</small></div>
   </div>
 </header>
 
 <!-- ========== TENTANG KAMI ========== -->
-<section id="tentangkami" class="max-w-5xl mx-auto px-5 py-16">
+<section id="tentangkami" class="max-w-5xl mx-auto px-5 py-12 md:py-16">
   <span class="eyebrow">TENTANG KAMI</span>
   <h2 class="h2">Studio produk dari kampus, standar bisnis nyata</h2>
   <div class="grid lg:grid-cols-5 gap-4 mt-8">
@@ -94,17 +108,17 @@ small { @apply text-mut; }
 </section>
 
 <!-- ========== PORTOFOLIO ========== -->
-<section id="karya" class="max-w-5xl mx-auto px-5 py-16">
+<section id="karya" class="max-w-5xl mx-auto px-5 py-12 md:py-16">
   <span class="eyebrow">PORTOFOLIO</span>
   <h2 class="h2">Karya yang sudah online</h2>
   <p class="lead">Klik kartu untuk mencoba langsung demonya.</p>
-  <div id="filters" class="flex flex-wrap gap-2 mb-6"></div>
+  <div id="filters" class="flex gap-2 mb-6 -mx-5 px-5 pb-2 overflow-x-auto sm:flex-wrap sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible [scrollbar-width:none]"></div>
   <div id="grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"><p class="text-mut">Memuat…</p></div>
   <div id="more" class="hidden text-center mt-8"><a class="btn" href="project.html">Lihat Selengkapnya (<span>0</span> karya) →</a></div>
 </section>
 
 <!-- ========== TIM (diisi otomatis oleh js/tim.js) ========== -->
-<section id="tim" class="max-w-5xl mx-auto px-5 py-16"></section>
+<section id="tim" class="max-w-5xl mx-auto px-5 py-12 md:py-16"></section>
 
 <!-- ========== TOMBOL ADMIN ========== -->
 <div class="fixed bottom-6 right-6 z-30 flex flex-col items-end gap-2">

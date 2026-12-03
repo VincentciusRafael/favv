@@ -28,7 +28,7 @@ $("loginForm").onsubmit = async e => {
   if (error) return toast("Login gagal: " + error.message, false);
   checkAdmin();
 };
-$("logout").onclick = async () => { await sb.auth.signOut(); location.href = "index.html"; };
+$("logout").onclick = async () => { await signOutAll(); location.replace("index.html"); };
 
 /* ---------- Kategori (dropdown + opsi kategori baru) ---------- */
 function fillCategories(selected) {
@@ -64,12 +64,21 @@ function renderRows() {
   const from = (page - 1) * PAGE_SIZE;
   const items = projectList.slice(from, from + PAGE_SIZE);
 
-  $("rows").innerHTML = items.length ? items.map(p => `<tr>
-    <td><b>${esc(p.title)}</b><br><small>${esc(p.url)}</small></td>
-    <td>${esc(p.category)}</td>
-    <td class="whitespace-nowrap"><button class="chip" data-act="edit" data-id="${p.id}">Edit</button>
-        <button class="chip del" data-act="del" data-id="${p.id}">Hapus</button></td></tr>`).join("")
-    : `<tr><td class="text-mut">Belum ada karya.</td></tr>`;
+  const pill = p => `<span class="inline-block text-xs border border-line rounded-full px-2.5 py-0.5 ${p.category ? "text-c" : "text-mut"}">${esc(p.category || "Tanpa kategori")}</span>`;
+  $("rows").innerHTML = items.length ? items.map(p => `<div class="py-3 border-b border-line sm:flex sm:items-center sm:justify-between sm:gap-4">
+    <div class="min-w-0">
+      <b class="block break-words">${esc(p.title)}</b>
+      <small class="block break-all">${esc(p.url)}</small>
+      <div class="hidden sm:block mt-1.5">${pill(p)}</div>
+    </div>
+    <div class="flex items-center justify-between gap-2 mt-2.5 sm:mt-0 sm:shrink-0">
+      <div class="sm:hidden min-w-0">${pill(p)}</div>
+      <div class="flex gap-2 shrink-0">
+        <button class="chip" data-act="edit" data-id="${p.id}">Edit</button>
+        <button class="chip del" data-act="del" data-id="${p.id}">Hapus</button>
+      </div>
+    </div></div>`).join("")
+    : `<p class="py-3 text-mut">Belum ada karya.</p>`;
 
   $("total").textContent = `${projectList.length} karya`;
   $("pageInfo").textContent = items.length ? `Menampilkan ${from + 1}–${from + items.length} dari ${projectList.length}` : "";
@@ -85,11 +94,11 @@ function pageItems(pages) {
 
 function renderPager(pages) {
   if (pages <= 1) { $("pager").innerHTML = ""; return; }
-  const nav = (label, to, aria) => `<button class="chip" data-page="${to}" aria-label="${aria}" ${to < 1 || to > pages ? "disabled" : ""}>${label}</button>`;
+  const nav = (label, to, aria) => `<button class="chip min-w-10 text-center" data-page="${to}" aria-label="${aria}" ${to < 1 || to > pages ? "disabled" : ""}>${label}</button>`;
   $("pager").innerHTML = nav("‹", page - 1, "Halaman sebelumnya") +
     pageItems(pages).map(n => n === "…"
       ? `<span class="px-1.5 py-1.5 text-mut select-none">…</span>`
-      : `<button class="chip ${n === page ? "on" : ""}" data-page="${n}" ${n === page ? 'aria-current="page"' : ""}>${n}</button>`).join("") +
+      : `<button class="chip min-w-10 text-center ${n === page ? "on" : ""}" data-page="${n}" ${n === page ? 'aria-current="page"' : ""}>${n}</button>`).join("") +
     nav("›", page + 1, "Halaman berikutnya");
 }
 
