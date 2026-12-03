@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semua Karya — FAVV</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+<!-- Tailwind Configuration -->
+<script>
+tailwind.config = {
+  theme: { extend: {
+    colors: { bg: "#070b18", card: "#0f1630", line: "#1e2a52", mut: "#8f9bc4", c: "#22d3ee", c2: "#6366f1" },
+    fontFamily: { sans: ["Inter", "system-ui", "sans-serif"], head: ["Space Grotesk", "sans-serif"] }
+  } }
+};
+</script>
+
+<!-- Custom Tailwind CSS -->
+<style type="text/tailwindcss">
+body { @apply bg-bg text-slate-100 font-sans antialiased;
+  background-image: linear-gradient(#1e2a5266 1px, transparent 1px), linear-gradient(90deg, #1e2a5266 1px, transparent 1px);
+  background-size: 56px 56px; background-attachment: fixed; }
+h1, h2, h3, .logo { @apply font-head leading-tight; }
+.btn { @apply inline-block bg-c text-slate-900 font-semibold px-5 py-3 rounded-xl cursor-pointer hover:brightness-110 transition; }
+.btn.small { @apply px-3.5 py-2 text-sm; }
+.btn.ghost { @apply bg-transparent text-slate-100 border border-line hover:border-c; }
+.chip { @apply bg-card border border-line rounded-full px-4 py-1.5 text-sm cursor-pointer hover:border-c hover:text-c; }
+.chip.on { @apply border-c text-c; }
+.box { @apply bg-card border border-line rounded-2xl p-6; }
+.eyebrow { @apply text-c text-xs font-semibold tracking-[.2em]; }
+.lead { @apply text-mut max-w-xl mb-8; }
+.h2 { @apply font-head text-3xl md:text-4xl font-bold mt-2 mb-3; }
+.card { @apply bg-card border border-line rounded-2xl overflow-hidden transition hover:-translate-y-1 hover:border-c; }
+.thumb { @apply block relative aspect-[14/9] bg-gradient-to-br from-line to-card; }
+.thumb img { @apply w-full h-full object-cover; }
+.tag { @apply absolute top-2.5 left-2.5 bg-bg/90 text-c text-xs px-2.5 py-0.5 rounded-full; }
+.body { @apply p-4; }
+.body h3 { @apply text-lg font-bold; }
+.body p { @apply text-mut text-sm mt-1.5 mb-4 min-h-[4rem]; }
+.inp { @apply w-full bg-[#0a1020] border border-line rounded-xl px-3 py-2.5 focus:outline-none focus:border-c; }
+small { @apply text-mut; }
+</style>
+</head>
+<body>
+<nav class="sticky top-0 z-10 backdrop-blur bg-bg/80 border-b border-line">
+  <div class="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between">
+    <a class="logo text-xl font-bold tracking-wider" href="index.html">FA<b class="text-c">VV</b></a>
+    <a class="hover:text-c text-sm text-mut" href="index.html#karya">← Kembali ke Beranda</a>
+    <a class="btn small" data-wa href="#">Hubungi Kami</a>
+  </div>
+</nav>
+<main class="max-w-5xl mx-auto px-5 py-14">
+  <span class="eyebrow">PORTOFOLIO</span>
+  <h1 class="h2 !text-4xl md:!text-5xl">Semua karya FAVV</h1>
+  <p class="lead">Daftar lengkap produk yang sudah online. Klik kartu untuk mencoba langsung demonya.</p>
+  <input id="q" type="search" class="inp max-w-md mb-4" placeholder="Cari karya…">
+  <div id="filters" class="flex flex-wrap gap-2 mb-3"></div>
+  <p id="info" class="text-mut text-sm mb-6"></p>
+  <div id="grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"><p class="text-mut">Memuat…</p></div>
+</main>
+<footer class="border-t border-line py-8 text-center text-sm text-mut">© 2026 FAVV — Student Product &amp; Business Venture Studio</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/db.js"></script>
+<script src="js/projects.js"></script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAVV — Student Product & Business Venture Studio</title>
+<meta name="description" content="FAVV: konsultan IT dan studio produk digital. Build it, show it, sell it.">
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+<!-- Tailwind Configuration -->
+<script>
+tailwind.config = {
+  theme: { extend: {
+    colors: { bg: "#070b18", card: "#0f1630", line: "#1e2a52", mut: "#8f9bc4", c: "#22d3ee", c2: "#6366f1" },
+    fontFamily: { sans: ["Inter", "system-ui", "sans-serif"], head: ["Space Grotesk", "sans-serif"] }
+  } }
+};
+</script>
+
+<!-- Custom Tailwind CSS -->
+<style type="text/tailwindcss">
+body { @apply bg-bg text-slate-100 font-sans antialiased;
+  background-image: linear-gradient(#1e2a5266 1px, transparent 1px), linear-gradient(90deg, #1e2a5266 1px, transparent 1px);
+  background-size: 56px 56px; background-attachment: fixed; }
+h1, h2, h3, .logo { @apply font-head leading-tight; }
+.btn { @apply inline-block bg-c text-slate-900 font-semibold px-5 py-3 rounded-xl cursor-pointer hover:brightness-110 transition; }
+.btn.small { @apply px-3.5 py-2 text-sm; }
+.btn.ghost { @apply bg-transparent text-slate-100 border border-line hover:border-c; }
+.chip { @apply bg-card border border-line rounded-full px-4 py-1.5 text-sm cursor-pointer hover:border-c hover:text-c; }
+.chip.on { @apply border-c text-c; }
+.box { @apply bg-card border border-line rounded-2xl p-6; }
+.eyebrow { @apply text-c text-xs font-semibold tracking-[.2em]; }
+.lead { @apply text-mut max-w-xl mb-8; }
+.h2 { @apply font-head text-3xl md:text-4xl font-bold mt-2 mb-3; }
+.card { @apply bg-card border border-line rounded-2xl overflow-hidden transition hover:-translate-y-1 hover:border-c; }
+.thumb { @apply block relative aspect-[14/9] bg-gradient-to-br from-line to-card; }
+.thumb img { @apply w-full h-full object-cover; }
+.tag { @apply absolute top-2.5 left-2.5 bg-bg/90 text-c text-xs px-2.5 py-0.5 rounded-full; }
+.body { @apply p-4; }
+.body h3 { @apply text-lg font-bold; }
+.body p { @apply text-mut text-sm mt-1.5 mb-4 min-h-[4rem]; }
+.inp { @apply w-full bg-[#0a1020] border border-line rounded-xl px-3 py-2.5 focus:outline-none focus:border-c; }
+small { @apply text-mut; }
+</style>
+</head>
+
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="sticky top-0 z-10 backdrop-blur bg-bg/80 border-b border-line">
+  <div class="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between">
+    <a class="logo text-xl font-bold tracking-wider" href="#home">FA<b class="text-c">VV</b></a>
+    <div class="hidden md:flex gap-6 text-sm text-mut">
+      <a class="hover:text-c" href="#home">Home</a>
+      <a class="hover:text-c" href="#tentangkami">Tentang Kami</a>
+      <a class="hover:text-c" href="#karya">Karya</a>
+      <a class="hover:text-c" href="#tim">Tim</a>
+    </div>
+    <a class="btn small" data-wa href="#">Hubungi Kami</a>
+  </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<header id="home" class="max-w-5xl mx-auto px-5 pt-24 pb-16">
+  <span class="eyebrow">BUILD IT · SHOW IT · SELL IT</span>
+  <h1 class="text-5xl md:text-7xl font-bold mt-4 mb-5 max-w-3xl">Produk digital <span class="text-c">anti-boncos.</span></h1>
+  <p class="text-mut text-lg max-w-xl">FAVV adalah studio produk &amp; konsultan IT dari mahasiswa Universitas Dinamika. Ide jalan, portofolio cuan: kami bantu bisnis membangun, menguji, dan menjual solusi digital.</p>
+  <div class="flex flex-wrap gap-3 mt-8">
+    <a class="btn" href="#karya">Lihat Karya Kami</a>
+    <a class="btn ghost" data-wa href="#">Konsultasi via WhatsApp</a>
+  </div>
+  <div class="flex gap-10 mt-12">
+    <div><b id="count" class="font-head text-3xl text-c block">23</b><small>Produk online</small></div>
+    <div><b class="font-head text-3xl text-c block">5</b><small>Anggota tim</small></div>
+    <div><b class="font-head text-3xl text-c block">24/7</b><small>Demo bisa dicoba</small></div>
+  </div>
+</header>
+
+<!-- ========== TENTANG KAMI ========== -->
+<section id="tentangkami" class="max-w-5xl mx-auto px-5 py-16">
+  <span class="eyebrow">TENTANG KAMI</span>
+  <h2 class="h2">Studio produk dari kampus, standar bisnis nyata</h2>
+  <div class="grid lg:grid-cols-5 gap-4 mt-8">
+    <div class="box lg:col-span-3">
+      <h3 class="text-xl font-bold mb-3">Siapa FAVV?</h3>
+      <p class="text-mut">FAVV adalah <i>Student Product &amp; Business Venture Studio</i> dari Universitas Dinamika yang bergerak di bidang konsultan IT. Kami membantu UMKM hingga korporasi, juga mahasiswa dan kreator, mengubah ide menjadi produk digital yang bisa dicoba, diuji, dan dijual.</p>
+      <p class="text-mut mt-3">Bedanya dengan jasa coding biasa: kami mulai dari validasi bisnis, lalu membangun prototipe yang langsung bisa diklik pengguna.</p>
+    </div>
+    <div class="box lg:col-span-2 grid gap-4 content-center">
+      <div class="flex gap-3 items-start"><span class="font-head text-c text-xl">01</span><div><b>Build It</b><p class="text-mut text-sm">Bangun produk digital siap pakai.</p></div></div>
+      <div class="flex gap-3 items-start"><span class="font-head text-c text-xl">02</span><div><b>Show It</b><p class="text-mut text-sm">Tampilkan lewat demo yang bisa dicoba.</p></div></div>
+      <div class="flex gap-3 items-start"><span class="font-head text-c text-xl">03</span><div><b>Sell It</b><p class="text-mut text-sm">Dari uji coba langsung klik WhatsApp.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PORTOFOLIO ========== -->
+<section id="karya" class="max-w-5xl mx-auto px-5 py-16">
+  <span class="eyebrow">PORTOFOLIO</span>
+  <h2 class="h2">Karya yang sudah online</h2>
+  <p class="lead">Klik kartu untuk mencoba langsung demonya.</p>
+  <div id="filters" class="flex flex-wrap gap-2 mb-6"></div>
+  <div id="grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"><p class="text-mut">Memuat…</p></div>
+  <div id="more" class="hidden text-center mt-8"><a class="btn" href="projects.html">Lihat Selengkapnya (<span>0</span> karya) →</a></div>
+</section>
+
+<!-- ========== TIM (diisi otomatis oleh js/team.js) ========== -->
+<section id="tim" class="max-w-5xl mx-auto px-5 py-16"></section>
+
+<!-- ========== TOMBOL ADMIN ========== -->
+<div class="fixed bottom-6 right-6 z-30 flex flex-col items-end gap-2">
+  <button id="fabOut" class="chip hidden">Keluar</button>
+  <button id="fab" aria-label="Admin" class="group h-14 w-14 hover:w-44 focus-visible:w-44 overflow-hidden flex items-center rounded-full bg-c text-slate-900 font-semibold shadow-lg shadow-c/30 transition-all duration-300 ease-out hover:shadow-c/50">
+    <span id="fabIcon" class="w-14 h-14 shrink-0 flex items-center justify-center text-xl">🔒</span>
+    <span id="fabLabel" class="whitespace-nowrap pr-5 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 transition-all duration-300">Admin Login</span>
+  </button>
+</div>
+
+<!-- ========== MODAL LOGIN ========== -->
+<div id="authModal" class="hidden fixed inset-0 z-40 items-center justify-center bg-black/70 backdrop-blur-sm p-5">
+  <div class="box w-full max-w-sm relative">
+    <button id="authClose" aria-label="Tutup" class="absolute top-3 right-4 text-mut hover:text-c text-xl">✕</button>
+    <h2 class="text-2xl font-bold mb-1">Login Admin</h2>
+    <p class="text-mut text-sm mb-4">Khusus pengelola FAVV.</p>
+    <form id="authForm" class="grid gap-3">
+      <input class="inp" id="aEmail" type="email" placeholder="Email" required>
+      <input class="inp" id="aPass" type="password" placeholder="Password" required>
+      <button class="btn">Masuk</button>
+    </form>
+    <p id="authMsg"></p>
+  </div>
+</div>
+
+<!-- ========== FOOTER ========== -->
+<footer class="border-t border-line py-8 text-center text-sm text-mut">
+  © 2026 FAVV — Student Product &amp; Business Venture Studio
+</footer>
+
+<!-- ========== JAVASCRIPT ========== -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/db.js"></script>
+<script src="js/app.js"></script>
+<!-- Bagian Tim (inline, tidak butuh file team.js) -->
+<script>
+// Bagian Tim: 1 baris meluncur otomatis; kursor di atas kartu -> kartu membesar & slide berhenti.
+(() => {
+  const TEAM = [
+    { name: "Vincent", nick: "Kicentt", role: "Business Process & Enterprise Analyst", photo: "asset/cent.JPG" },
+    { name: "Awan", nick: "Awoga", role: "UI/UX & Product Experience Designer", photo: "asset/wan.jpeg" },
+    { name: "Putra", nick: "Sensei", role: "Full-Stack Product Architect & Tech Lead", photo: "asset/put.jpeg" },
+    { name: "Vereus", nick: "Ko Ver", role: "Venture & Industrial Strategy Lead", photo: "asset/ver.jpeg" },
+    { name: "Fikri", nick: "Vi", role: "Product Manager & Growth Lead", photo: "asset/vi.jpeg" },
+  ];
+  const sec = document.getElementById("tim");
+  if (!sec) return;
+
+  document.head.insertAdjacentHTML("beforeend", `<style>
+  .tm-wrap{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+  .tm-track{display:flex;width:max-content;animation:tm 40s linear infinite}
+  .tm-wrap:hover .tm-track{animation-play-state:paused}
+  @keyframes tm{to{transform:translateX(-50%)}}
+  .tm-card{position:relative;z-index:1;transition:transform .3s ease,border-color .3s,box-shadow .3s}
+  .tm-card:hover{z-index:2;border-color:#22d3ee;transform:scale(1.14);box-shadow:0 14px 40px #22d3ee40}
+  @media (prefers-reduced-motion:reduce){.tm-track{animation:none}.tm-wrap{overflow-x:auto}}
+  </style>`);
+
+  const avatar = p => `<div class="relative w-20 h-20 text-2xl mb-3 rounded-full bg-gradient-to-br from-c to-c2 flex items-center justify-center font-head font-bold text-slate-900 overflow-hidden mx-auto">${p.name[0]}<img src="${p.photo}" alt="${p.name}" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()"></div>`;
+  const cards = [...TEAM, ...TEAM].map(p => `
+    <div class="tm-card box w-56 mr-4 shrink-0 text-center">
+      ${avatar(p)}
+      <h3 class="font-bold">${p.name} / ${p.nick}</h3>
+      <p class="text-mut text-sm mt-1">${p.role}</p>
+    </div>`).join("");
+
+  sec.innerHTML = `
+    <div class="text-center"><span class="eyebrow">TIM</span><h2 class="h2">Squad di balik FAVV</h2></div>
+    <div class="tm-wrap mt-6 py-10"><div class="tm-track">${cards}</div></div>`;
+})();
+</script>
+<!-- Login admin (inline, tidak butuh file auth.js) -->
+<script>
+// Login admin dari halaman utama: tombol bulat kanan bawah + modal
+(() => {
+  const $ = id => document.getElementById(id);
+  const fab = $("fab"), label = $("fabLabel"), icon = $("fabIcon"), modal = $("authModal"), msg = $("authMsg"), out = $("fabOut");
+  let isAdmin = false, adminErr = "";
+  const say = (t, ok) => { msg.textContent = t; msg.className = "text-sm mt-3 " + (ok ? "text-green-400" : "text-red-400"); };
+  const open = () => { modal.classList.remove("hidden"); modal.classList.add("flex"); $("aEmail").focus(); };
+  const close = () => { modal.classList.add("hidden"); modal.classList.remove("flex"); msg.textContent = ""; };
+
+  async function refresh() {
+    isAdmin = false;
+    if (sb) {
+      const { data: { session } } = await sb.auth.getSession();
+      if (session) {
+        const { data, error } = await sb.from("admins").select("user_id").eq("user_id", session.user.id).maybeSingle();
+        adminErr = error ? error.message : ""; if (error) console.error(error);
+        isAdmin = !!data;
+        if (!data) await sb.auth.signOut();
+      }
+    }
+    label.textContent = isAdmin ? "Kelola Karya" : "Admin Login";
+    icon.textContent = isAdmin ? "⚙" : "🔒";
+    out.classList.toggle("hidden", !isAdmin);
+  }
+
+  fab.onclick = () => isAdmin ? (location.href = "admin.html") : open();
+  out.onclick = async () => { await sb.auth.signOut(); refresh(); };
+  $("authClose").onclick = close;
+  modal.onclick = e => { if (e.target === modal) close(); };
+  document.addEventListener("keydown", e => e.key === "Escape" && close());
+
+  $("authForm").onsubmit = async e => {
+    e.preventDefault();
+    if (!sb) return say("Supabase belum dikonfigurasi (js/config.js).", false);
+    const { error } = await sb.auth.signInWithPassword({ email: $("aEmail").value, password: $("aPass").value });
+    if (error) return say("Login gagal: " + error.message, false);
+    await refresh();
+    if (!isAdmin) return say(adminErr ? "Gagal cek admin: " + adminErr : "Login benar, tapi email ini belum ada di tabel admins (lihat bagian bawah supabase.sql).", false);
+    say("Berhasil masuk!", true); setTimeout(close, 700); e.target.reset();
+  };
+  refresh();
+})();
+</script>
+
+</body>
+</html>
