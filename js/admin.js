@@ -64,7 +64,7 @@ function renderRows() {
   const from = (page - 1) * PAGE_SIZE;
   const items = projectList.slice(from, from + PAGE_SIZE);
 
-  const pill = p => `<span class="inline-block text-xs border border-line rounded-full px-2.5 py-0.5 ${p.category ? "text-c" : "text-mut"}">${esc(p.category || "Tanpa kategori")}</span>`;
+  const pill = p => `<span class="inline-block text-xs border border-line rounded-full px-2.5 py-0.5 ${p.category ? "text-deep bg-sky/30" : "text-mut"}">${esc(p.category || "Tanpa kategori")}</span>`;
   $("rows").innerHTML = items.length ? items.map(p => `<div class="py-3 border-b border-line sm:flex sm:items-center sm:justify-between sm:gap-4">
     <div class="min-w-0">
       <b class="block break-words">${esc(p.title)}</b>

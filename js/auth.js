@@ -3,7 +3,7 @@
   const $ = id => document.getElementById(id);
   const fab = $("fab"), label = $("fabLabel"), icon = $("fabIcon"), modal = $("authModal"), msg = $("authMsg"), out = $("fabOut");
   let isAdmin = false, adminErr = "";
-  const say = (t, ok) => { msg.textContent = t; msg.className = "text-sm mt-3 " + (ok ? "text-green-400" : "text-red-400"); };
+  const say = (t, ok) => { msg.textContent = t; msg.className = "text-sm mt-3 " + (ok ? "text-emerald-700" : "text-rose-600"); };
   const open = () => { modal.classList.remove("hidden"); modal.classList.add("flex"); $("aEmail").focus(); };
   const close = () => { modal.classList.add("hidden"); modal.classList.remove("flex"); msg.textContent = ""; };
 

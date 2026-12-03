@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#070b18">
+<meta name="theme-color" content="#F4F0E2">
 <title>Semua Karya — FAVV</title>
 
 <!-- Tailwind CSS -->
@@ -18,30 +18,41 @@
 
 <!-- Custom Tailwind CSS -->
 <style type="text/tailwindcss">
-body { @apply bg-bg text-slate-100 font-sans antialiased;
-  background-image: linear-gradient(#1e2a5266 1px, transparent 1px), linear-gradient(90deg, #1e2a5266 1px, transparent 1px);
-  background-size: 56px 56px; background-attachment: fixed; }
+body { @apply bg-bg text-ink font-sans antialiased;
+  background-image:
+    radial-gradient(520px 420px at 8% -4%, #F4BAA399, transparent 70%),
+    radial-gradient(640px 520px at 100% 6%, #A6C8E2aa, transparent 70%),
+    radial-gradient(560px 460px at 50% 112%, #F4BAA355, transparent 70%);
+  background-attachment: fixed; background-repeat: no-repeat; }
 h1, h2, h3, .logo { @apply font-head leading-tight; }
-.btn { @apply inline-block bg-c text-slate-900 font-semibold px-5 py-3 rounded-xl cursor-pointer hover:brightness-110 transition; }
+.btn { @apply inline-block bg-c text-white font-semibold px-5 py-3 rounded-xl cursor-pointer shadow-soft hover:bg-deep hover:-translate-y-0.5 hover:shadow-pop transition; }
 .btn.small { @apply px-3.5 py-2 text-sm; }
-.btn.ghost { @apply bg-transparent text-slate-100 border border-line hover:border-c; }
-.chip { @apply bg-card border border-line rounded-full px-4 py-1.5 text-sm whitespace-nowrap cursor-pointer hover:border-c hover:text-c; }
-.chip.on { @apply border-c text-c; }
-.box { @apply bg-card border border-line rounded-2xl p-6; }
-.eyebrow { @apply text-c text-xs font-semibold tracking-[.2em]; }
+.btn.ghost { @apply bg-white/60 text-deep border border-sky shadow-none hover:bg-white hover:border-c; }
+.chip { @apply bg-white/70 border border-line rounded-full px-4 py-1.5 text-sm whitespace-nowrap cursor-pointer hover:border-c hover:text-deep hover:bg-white transition; }
+.chip.on { @apply bg-c border-c text-white hover:text-white hover:bg-c; }
+.box { @apply bg-card border border-line rounded-3xl p-6 shadow-soft; }
+.eyebrow { @apply inline-block text-deep bg-sky/40 rounded-full px-3 py-1 text-[11px] font-semibold tracking-[.2em]; }
 .lead { @apply text-mut max-w-xl mb-8; }
-.h2 { @apply font-head text-3xl md:text-4xl font-bold mt-2 mb-3; }
-.card { @apply bg-card border border-line rounded-2xl overflow-hidden transition hover:-translate-y-1 hover:border-c; }
-.thumb { @apply block relative aspect-[14/9] bg-gradient-to-br from-line to-card; }
+.h2 { @apply font-head text-3xl md:text-4xl font-bold mt-3 mb-3 text-ink; }
+.card { @apply bg-card border border-line rounded-3xl overflow-hidden shadow-soft transition duration-300 hover:-translate-y-1.5 hover:border-sky hover:shadow-pop; }
+.thumb { @apply block relative aspect-[14/9] bg-gradient-to-br from-sky/50 to-c2/40; }
 .thumb img { @apply w-full h-full object-cover; }
-.tag { @apply absolute top-2.5 left-2.5 bg-bg/90 text-c text-xs px-2.5 py-0.5 rounded-full; }
-.body { @apply p-4; }
-.body h3 { @apply text-lg font-bold; }
+.tag { @apply absolute top-3 left-3 bg-card/95 text-deep text-xs font-medium px-2.5 py-0.5 rounded-full shadow-sm; }
+.body { @apply p-5; }
+.body h3 { @apply text-lg font-bold text-ink; }
 .body p { @apply text-mut text-sm mt-1.5 mb-4 min-h-[4rem]; }
-.inp { @apply w-full bg-[#0a1020] border border-line rounded-xl px-3 py-2.5 focus:outline-none focus:border-c; }
+.inp { @apply w-full bg-white border border-line rounded-xl px-3 py-2.5 text-ink placeholder:text-mut/60 focus:outline-none focus:border-c focus:ring-4 focus:ring-sky/40; }
 small { @apply text-mut; }
+/* --- revisi desain --- */
+:focus-visible { outline: 2px solid #619DC6; outline-offset: 2px; }
+.eyebrow::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: .5rem; vertical-align: middle; border-radius: 9999px; background: #619DC6; }
+.thumb img { transition: transform .5s ease; }
+.card:hover .thumb img { transform: scale(1.06); }
+.thumb { overflow: hidden; }
+.tag { backdrop-filter: blur(6px); }
+.body .btn { transition: all .2s; }
 html { scroll-padding-top: 4.5rem; }
-@media (max-width: 767px) { body { background-attachment: scroll; background-size: 40px 40px; } }
+@media (max-width: 767px) { body { background-attachment: scroll; } }
 @media (pointer: coarse) { .chip, .btn.small { @apply py-2.5; } }
 </style>
 </head>
@@ -51,8 +62,8 @@ html { scroll-padding-top: 4.5rem; }
 <!-- ========== NAVBAR ========== -->
 <nav class="sticky top-0 z-10 backdrop-blur bg-bg/80 border-b border-line">
   <div class="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between gap-3">
-    <a class="logo text-xl font-bold tracking-wider" href="index.html">FA<b class="text-c">VV</b></a>
-    <a class="hover:text-c text-sm text-mut whitespace-nowrap" href="index.html#karya"><span class="hidden sm:inline">← Kembali ke Beranda</span><span class="sm:hidden">← Beranda</span></a>
+    <a class="logo text-xl font-bold tracking-wider" href="index.html">FA<b class="text-deep">VV</b></a>
+    <a class="hover:text-deep text-sm text-mut whitespace-nowrap" href="index.html#karya"><span class="hidden sm:inline">← Kembali ke Beranda</span><span class="sm:hidden">← Beranda</span></a>
     <a class="btn small" data-wa href="#">Hubungi Kami</a>
   </div>
 </nav>
@@ -68,7 +79,7 @@ html { scroll-padding-top: 4.5rem; }
   <div id="grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"><p class="text-mut">Memuat…</p></div>
 </main>
 
-<footer class="border-t border-line py-8 text-center text-sm text-mut">© 2026 FAVV — Student Product &amp; Business Venture Studio</footer>
+<footer class="border-t border-line/80 bg-white/40 py-8 text-center text-sm text-mut">© 2026 FAVV — Student Product &amp; Business Venture Studio</footer>
 
 <!-- ========== JAVASCRIPT ========== -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
