@@ -115,6 +115,7 @@ function edit(p) {
   fillCategories((p.category || "").trim());
   $("url").value = p.url;
   $("description").value = p.description || "";
+  $("core_mvp").value = p.core_mvp || "";
   $("thumb").value = p.thumbnail_url || "";
   $("sort").value = p.sort_order ?? 0;
   scrollTo({ top: 0, behavior: "smooth" });
@@ -144,6 +145,7 @@ $("projForm").onsubmit = async e => {
     category: getCategory() || null,
     url: $("url").value,
     description: $("description").value,
+    core_mvp: $("core_mvp").value.trim() || null,
     thumbnail_url: $("thumb").value || null,
     sort_order: Number($("sort").value) || 0
   };

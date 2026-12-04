@@ -407,12 +407,33 @@ html {
 
 <body>
 
-<!-- ========== NAVBAR ========== -->
-<nav class="sticky top-0 z-10 backdrop-blur bg-bg/80 border-b border-line">
-  <div class="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between gap-3">
-    <a class="logo text-xl font-bold tracking-wider" href="index.html">FA<b class="text-deep">VV</b></a>
-    <a class="hover:text-deep text-sm text-mut whitespace-nowrap" href="index.html#karya"><span class="hidden sm:inline">← Kembali ke Beranda</span><span class="sm:hidden">← Beranda</span></a>
-    <a class="btn small" data-wa href="#">Hubungi Kami</a>
+<nav class="sticky top-0 z-20 backdrop-blur bg-bg/75 border-b border-line/80">
+  <div class="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between gap-3">   
+    <a class="logo text-xl font-bold tracking-wider flex items-center gap-2" href="#home">
+      <img
+        src="asset/LogoFAVV.png"
+        alt="FAVV Logo"
+        class="w-8 h-8 rounded-xl object-contain shadow-soft"
+      />
+      <span>FA<b class="text-deep">VV</b></span>
+    </a>
+    <div class="hidden md:flex gap-6 text-sm text-mut">
+      <a class="nl" href="index.html">Home</a>
+      <a class="nl" href="index.html#tentangkami">Tentang Kami</a>
+      <a class="nl" href="index.html#karya">Karya</a>
+      <a class="nl" href="index.html#tim">Tim</a>
+    </div>
+    <div class="flex items-center gap-2">
+      <a class="btn small" data-wa href="#">Hubungi Kami</a>
+      <button id="menuBtn" class="chip md:hidden !px-3.5" aria-label="Buka menu" aria-expanded="false" aria-controls="menu">☰</button>
+    </div>
+  </div>
+  <!-- Menu untuk layar kecil -->
+  <div id="menu" class="hidden md:hidden border-t border-line bg-bg/95 px-5 py-2 grid text-mut">
+    <a class="py-3 hover:text-deep" href="index.html">Home</a>
+    <a class="py-3 hover:text-deep border-t border-line" href="index.html#tentangkami">Tentang Kami</a>
+    <a class="py-3 hover:text-deep border-t border-line" href="index.html#karya">Karya</a>
+    <a class="py-3 hover:text-deep border-t border-line" href="index.html#tim">Tim</a>
   </div>
 </nav>
 
@@ -420,7 +441,7 @@ html {
 <main class="max-w-5xl mx-auto px-5 py-10 md:py-14">
   <span class="eyebrow">PORTOFOLIO</span>
   <h1 class="h2 !text-3xl sm:!text-4xl md:!text-5xl">Semua karya FAVV</h1>
-  <p class="lead">Daftar lengkap produk yang sudah online. Klik kartu untuk mencoba langsung demonya.</p>
+  <p class="lead">Daftar lengkap produk yang sudah online. Klik kartu untuk membaca deskripsi lengkap dan core MVP-nya.</p>
   <input id="q" type="search" class="inp max-w-md mb-4" placeholder="Cari karya…">
   <div id="filters" class="flex gap-2 mb-3 -mx-5 px-5 pb-2 overflow-x-auto sm:flex-wrap sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible [scrollbar-width:none]"></div>
   <p id="info" class="text-mut text-sm mb-6"></p>
